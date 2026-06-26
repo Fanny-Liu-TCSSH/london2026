@@ -208,6 +208,24 @@
                                 </div>
                             </div>
 
+                            <!-- 🎯 今日彩蛋特務挑戰 (每日一任務核心優化) -->
+                            <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-xl p-4 shadow-sm relative overflow-hidden">
+                                <div class="absolute -right-3 -bottom-3 text-7xl text-indigo-500/10"><i class="fas fa-shield-halved"></i></div>
+                                <div class="flex justify-between items-center border-b border-indigo-100 pb-2 mb-2">
+                                    <h4 class="text-xs font-bold text-indigo-800 uppercase tracking-widest flex items-center gap-1.5">
+                                        <i class="fas fa-crosshairs animate-pulse text-british-red"></i> Eugene & Lily's Daily Special Mission
+                                    </h4>
+                                    <span id="day-mission-pts" class="bg-indigo-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm">+100 pts</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <input type="checkbox" id="day-mission-checkbox" onchange="toggleDayMissionState(this.checked)" class="w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 border-indigo-300 mt-1 cursor-pointer">
+                                    <div>
+                                        <h5 id="day-mission-title" class="font-bold text-british-navy text-sm sm:text-base">載入中...</h5>
+                                        <p id="day-mission-desc" class="text-gray-600 text-xs sm:text-sm mt-1 leading-relaxed"></p>
+                                    </div>
+                                </div>
+                            </div>
+
                             <!-- 每日單字 (Fanny老師專屬) -->
                             <div class="bg-yellow-50 border-l-4 border-british-gold rounded-r-xl p-4 flex items-start gap-3 shadow-sm relative overflow-hidden">
                                 <i class="fas fa-book-open text-4xl text-british-gold/15 absolute right-3 bottom-1"></i>
@@ -324,7 +342,7 @@
             </section>
         </div>
 
-        <!-- 3. 兄妹彩蛋任務 Tab -->
+        <!-- 3. 兄妹任務 Tab (完全重整與每日打卡系統對齊) -->
         <div id="tab-missions" class="hidden fade-in space-y-6">
             <div class="bg-gradient-to-r from-british-navy to-blue-800 rounded-2xl p-6 text-white shadow-lg flex flex-col md:flex-row justify-between items-center border-t-4 border-british-red">
                 <div>
@@ -338,7 +356,7 @@
             </div>
 
             <div id="mission-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- JS 生成任務卡片 -->
+                <!-- JS 動態生成任務卡片 -->
             </div>
         </div>
 
@@ -361,7 +379,7 @@
                         <div class="bg-purple-50 p-3 rounded-xl text-purple-600 mt-1 shadow-sm"><i class="fas fa-train fa-lg"></i></div>
                         <div>
                             <h4 class="font-bold text-gray-900 text-base">Elizabeth Line (伊莉莎白紫線)</h4>
-                            <p class="text-xs sm:text-sm mt-1">倫敦最先進的新鐵路！從希斯洛機場 (Heathrow Terminal 3) 到飯店附近的 Liverpool Street 站**一車直達免換車、免受地鐵延誤之苦**，車廂配有強冷空調，且全線皆為**無障礙有無電梯升降**設計，是推大件行李移動的黃金路線！</p>
+                            <p class="text-xs sm:text-sm mt-1">倫敦最先進的新鐵路！從希斯洛機場 (Heathrow Terminal 3) 到飯店附近的 Liverpool Street 站**一車直達免換車、免受地鐵延誤之苦**，車廂配有強冷空調，且全線皆為**無障礙有無電梯升降**設計，是推行李的最佳路線！</p>
                         </div>
                     </div>
                     <div class="bg-stone-50 p-4 rounded-xl border border-gray-200">
@@ -396,7 +414,7 @@
                     <div class="border border-gray-200 p-5 rounded-xl bg-gradient-to-br from-white to-gray-50 sm:col-span-2">
                         <h3 class="font-bold text-red-800 text-base mb-1 flex justify-between">Pret A Manger (簡稱 Pret) & Boots 藥妝店 <i class="fas fa-heart-pulse text-gray-300"></i></h3>
                         <p class="text-[10px] text-british-red font-bold mb-2 uppercase tracking-wide">英倫國民健康三明治與專業生活藥妝</p>
-                        <p class="text-gray-600"><b>Pret：</b>全倫敦數量多於星巴克！店內每日現做健康三明治、有機咖啡、現烤牛角包與暖胃熱湯，是看音樂劇前、出發一日遊前最完美的快速用餐去處（外帶比內用稍微便宜一些）。<br><b>Boots：</b>全英連鎖藥妝補給店。如果旅途中有蚊蟲叮咬、需要防曬乳、貼布或暈車藥，直接在任何 Boots 門市即可購齊！</p>
+                        <p class="text-gray-600"><b>Pret：</b>全倫敦數量多於星巴克！店內每日現做健康三明治、有機咖啡、現烤牛角包與暖胃熱湯，是看音樂劇前、出發一日遊前最完美的快速用餐去處（外帶比內用稍微便宜一些）。<br><b>Boots：</b>全英連鎖藥妝補給店。如果旅途中有蚊蟲叮咬、需要防曬乳、貼布 or 暈車藥，直接在任何 Boots 門市即可購齊！</p>
                     </div>
                 </div>
             </section>
@@ -428,24 +446,39 @@
                 { type: "回程 (母子三人)", date: "7/20", flight: "華航 CI 82", route: "LHR Terminal 3 (21:10) ✈️ TPE 第一航廈 (18:05 +1)", pnr: "FNNK8J", pax: "Liu/Fangchun Ms (ADT) [31E], Lee/Yucheng Mr (ADT) [31D], Lee/Yuanyuan Ms (ADT) [31G]", seats: "Fanny: 31E, Eugene: 31D, Lily: 31G", ticketNo: "Fanny: 297 2424429225, Eugene: 297 2424429224, Lily: 297 2424429223" }
             ],
             vouchers: [
+                { date: "7/12", name: "倫敦塔 (Tower of London) 景區入場門票", provider: "Historic Royal Palaces (官網直定)", ref: "DVOG51UKVPZI3", pax: "1x Adult, 2x Child (總價 £74.00)", time: "10:30 - 11:00 預約入場", location: "Tower Hill, London EC3N 4AB" },
+                { date: "7/12", name: "泰晤士河遊船 (Merlin River Cruise) ＆ 倫敦眼", provider: "Merlin Attractions", ref: "Order ID: 116083612", pax: "1x Adult (Ticket ID: 135296898), 2x Child (Ticket ID: 135296899)", time: "15:45 準時登船遊河 (時長40分鐘)", location: "Merlin County Hall Pier, County Hall" },
+                { date: "7/12", name: "倫敦眼摩天輪 (London Eye) 門票憑證", provider: "Merlin Attractions", ref: "Order ID: 116083613", pax: "1x Adult (Ticket ID: 135296900), 2x Child (Ticket ID: 135296901)", time: "18:00 預約登艙搭乘", location: "Riverside Building, County Hall, London SE1 7PB" },
                 { date: "7/13", name: "華納兄弟哈利波特影城 (巴士接送)", provider: "Premium Tours", ref: "3CANW18E", pax: "1 Adult, 2 Youths (5-15)", time: "09:00 集合 / 09:15 發車", location: "Victoria Coach Station (164 Buckingham Palace Rd)" },
                 { date: "7/14", name: "格林威治與劍橋大學一日遊 (中文精講)", provider: "Klook", ref: "XNJ075421 / KLK6611182885", pax: "1 Adult, 2 Children (4-17)", time: "08:10 集合 / 08:30 發車", location: "Victoria Station (Stop 11) - SW1W 9LN" },
                 { date: "7/15", name: "《歌劇魅影》音樂劇門票", provider: "Encore Tickets (Klook)", ref: "QCV415375", pax: "3 Tickets", time: "14:00 抵達 / 14:30 開演", location: "國王陛下劇院 (His Majesty's Theatre - Stalls Row T 30-32)" },
                 { date: "7/16", name: "巨石陣 & 巴斯羅馬浴場一日遊", provider: "Premium Tours (Klook)", ref: "CMU636083 / SV4H4SNQ", pax: "1 Adult, 2 Children (3-16)", time: "08:00 集合 / 08:15 發車", location: "Victoria Coach Station Gate 18 (英語導遊)" },
-                { date: "7/18", name: "《悲慘世界》音樂劇門票", provider: "Encore Tickets", ref: "T061626080581", pax: "3 Tickets (£411.00)", time: "14:00 抵達 / 14:30 開演", location: "桑德海姆劇院 (Sondheim Theatre - Dress Circle H6, H7, H8)" }
+                { date: "7/18", name: "《悲慘世界》音樂劇門票", provider: "Encore Tickets", ref: "T061626080581", pax: "3 Tickets (£411.00)", time: "14:00 抵達 / 14:30 開演", location: "桑德海姆劇院 (Sondheim Theatre - Dress Circle H6, H7, H8)" },
+                { date: "7/18", name: "金融城 Sky Garden (空中花園) 免費景觀台門票", provider: "Sky Garden 官網預約", ref: "20260622-67793502", pax: "Fang-chun Liu, Yuan-Yuan Lee, Yu-cheng Lee", time: "19:00 準時報到 (請攜帶含照片證件備查，Visit is 1 hour)", location: "1 Sky Garden Walk, London EC3M 8AF" }
             ]
         };
 
-        const missionData = [
-            { id: 1, title: "尋找真正的斜角巷", location: "約克 York", desc: "在約克的肉舖街（The Shambles），拍下一張看起來最像哈利波特『斜角巷』的照片。", points: 100 },
-            { id: 2, title: "魔法月台衝刺", location: "華納影城", desc: "在九又四分之三月台推推車，請媽媽拍下最生動的假動作照片！", points: 150 },
-            { id: 3, title: "地鐵領航員", location: "倫敦市區", desc: "挑戰一天內，由兄妹負責看標示，成功帶領媽媽完成一次地鐵轉乘（不迷路）。", points: 200 },
-            { id: 4, title: "尋找『自然史』巨獸", location: "自然史博物館", desc: "一進入大廳，抬頭尋找那隻長達25公尺的巨大藍鯨骨骸（Hope），並模仿牠的姿態拍照。這裡也是電影《柏靈頓熊》取景地喔！", points: 100 },
-            { id: 5, title: "美食評論家", location: "紅磚巷 Poppy's", desc: "品嚐 Poppy's 的炸魚薯條，並用三個英文形容詞給予評價（例如：Crispy, Juicy, Awesome）。", points: 150 },
-            { id: 6, title: "解碼羅塞塔石碑", location: "大英博物館", desc: "找到羅塞塔石碑（Rosetta Stone），並了解它是用來破解哪種古文字的關鍵。（提示：埃及）", points: 200 },
+        // 🎯 兄妹特務挑戰資料庫 (天天有任務、每天一特務大考驗)
+        const allMissions = [
+            { id: "m-0", dayIndex: 0, title: "自駕啟航安全打卡", location: "Stratford-upon-Avon", desc: "在抵達 Stratford-upon-Avon 飯店辦好入住後，與大件行李及租來的車子拍下一張搞笑合照，傳給媽媽確認完成第一步！", points: 100 },
+            { id: "m-1", dayIndex: 1, title: "尋訪威廉·莎士比亞之居", location: "莎士比亞故居", desc: "找到威廉·莎士比亞出生和成長的 16 世紀白牆黑木都鐸式老房子，並在門口模仿大文豪托腮沉思的搞笑動作合影！", points: 120 },
+            { id: "m-2", dayIndex: 2, title: "契斯特都鐸商店 Rows 探索", location: "Chester rows", desc: "走上契斯特獨一無二的『Rows 雙層拱廊商店街』二樓，拍下兩側古老木框架在空中交錯的奇妙視角，並找出 Eastgate Clock 鐘樓！", points: 120 },
+            { id: "m-3", dayIndex: 3, title: "蒸汽火車與比得兔合影", location: "Lakeside / Bowness", desc: "在搭乘復古蒸汽火車或在 Windermere 湖畔散步時，找到至少一尊比得兔的裝飾或繪本背景，學比得兔立正站好的姿勢拍張照！", points: 150 },
+            { id: "m-4", dayIndex: 4, title: "愛丁堡城堡與風笛尋蹤", location: "皇家一哩路", desc: "在皇家一哩路的鵝卵石街上，找到一位身穿經典蘇格蘭格子裙的街頭風笛手，與他保持安全距離拍下一張合影！", points: 130 },
+            { id: "m-5", dayIndex: 5, title: "尋找真正的斜角巷", location: "約克肉舖街 Shambles", desc: "在約克最古老狹窄的肉舖街（The Shambles），拍下一張屋頂幾乎相撞、看起來最像哈利波特『斜角巷』的魔幻視角照！", points: 150 },
+            { id: "m-6", dayIndex: 6, title: "羅賓漢綠林射手 pose 挑戰", location: "Nottingham", desc: "找到諾丁漢城堡外的傳奇羅賓漢青銅紀念雕像，並在雕像前擺出最霸氣的「張弓拉箭」射手搞笑 Pose 拍合影！", points: 120 },
+            { id: "m-7", dayIndex: 7, title: "溫莎皇家圓塔皇家禮挑戰", location: "溫莎城堡", desc: "走進有近千年歷史的溫莎城堡圓塔（Round Tower）前，兄妹倆排好立正，向圓塔行一個標準的英國皇家敬禮姿勢！", points: 130 },
+            { id: "m-8", dayIndex: 8, title: "地標大滿貫拍照打卡", location: "倫敦塔 & 倫敦眼", desc: "在登上倫敦眼（London Eye）車廂在 135 公尺高空中，或是在泰晤士河遊船上，拍到一張同時包含大笨鐘與西敏寺的完美夕陽背景照！", points: 200 },
+            { id: "m-9", dayIndex: 9, title: "九又四分之三月台衝刺", location: "華納哈利波特影城", desc: "在電影原景 9 3/4 月台的「手推車穿牆」裝置前，擺出全力奔跑衝進牆壁、表情極度生動驚恐的特寫照！", points: 180 },
+            { id: "m-10", dayIndex: 10, title: "踏在東西半球時間線上", location: "格林威治天文台", desc: "找到鋪在石地上的世界基準「本初子午線（0° 經線）」，兄妹拍下「一腳踏在東半球、一腳踏在西半球」的時間穿越合影！", points: 150 },
+            { id: "m-11", dayIndex: 11, title: "快閃獵人：大英博物館奇珍", location: "大英博物館", desc: "在 1 小時超速快閃大英博物館時，成功找到古埃及語密碼之鑰『羅塞塔石碑（Rosetta Stone）』，拍下無反光特寫合影！", points: 180 },
+            { id: "m-12", dayIndex: 12, title: "巨石陣史前巨人 pose", location: "巨石陣", desc: "在索爾茲伯里平原的神秘史前巨石陣前，發揮想像力，擺出像是《變形金剛》合體或搬運巨石的趣味剪影 pose！", points: 160 },
+            { id: "m-13", dayIndex: 13, title: "大牌瘋狂大購物挑戰", location: "攝政街 & Selfridges", desc: "在 Selfridges 百貨內，找到英國國寶 Fortnum & Mason 茶葉專櫃，拍下一張與極致奢華蒂芬妮綠茶罐牆的合影！", points: 120 },
+            { id: "m-14", dayIndex: 14, title: "地鐵領航員大挑戰", location: "倫敦地鐵", desc: "今天看完《悲慘世界》後，由兄妹倆負責看地鐵路網圖與轉乘指示，成功引領媽媽完成 Northern 黑線到 District 綠線的轉乘！", points: 200 },
+            { id: "m-15", dayIndex: 15, title: "尋找藍鯨 Hope 巨獸骨骸", location: "自然史博物館", desc: "進入博物館 Hintze 大廳，抬頭尋找懸掛在天花板、長達 25 公尺的藍鯨 Hope 骨骸，拍下以它為背景的驚嘆合照！", points: 130 },
+            { id: "m-16", dayIndex: 16, title: "街頭尋寶：班克斯塗鴉大獵人", location: "Shoreditch Rivington St", desc: "走進 Cargo Club 中庭，在防護玻璃罩底下成功找出 Banksy 本尊真跡《Police & Poodle》或《Guard Dog》塗鴉！", points: 180 }
         ];
 
-        // 每日清單，圖片與副圖已全部採用 format=png 原生圖片載入
         const itineraryData = [
             { 
                 date: "7/4 (六)", 
@@ -455,42 +488,42 @@
                 logistics: "自駕：機場還車點 ➡️ 走 M40 高速公路直奔 Stratford-upon-Avon。", 
                 movie: "進入莎士比亞文學起點小鎮", 
                 supermarket: "晚餐於 M40 休息站 WHSmith 或 M&S Simply Food 解決", 
-                image: "https://docs.google.com/drawings/d/e/2PACX-1vR6xI51K3qfVGhpLLYx4A5eh5nFBVZirXIqAl9JCGMbPFYGWw7RDkmOKYRu50abb4JQ_TL6PgTu_rDm/pub?format=png&w=960&h=720",
+                image: "https://docs.google.com/drawings/d/e/2PACX-1vSrjv-HaCFKWfv0fKVL9mjQ4lE7JxwVGqC7n8NqVugBCahbH_hmbJUAy13m5vdHk16uYMu5u4aC1Lto/pub?format=png&w=925&h=476",
                 accommodation: "The New Inn Hotel"
             },
             { 
                 date: "7/5 (日)", 
                 title: "探訪莎翁故鄉與羅馬古城", 
                 vocab: { word: "Picturesque", meaning: "如畫般的、美麗的 (adj.)", level: "B2/C1" }, 
-                highlights: ["雅芳河畔 Stratford-upon-Avon 當地導覽", "漫步亞芬河畔與莎士比亞住所外觀", "自駕前往 Chester (約2小時19分)，遊歷羅馬城牆"], 
+                highlights: ["雅芳河畔 Stratford-upon-Avon 當地導覽", "漫步亞芬河畔與莎士比亞住所外觀", "自駕前往 Chester (約2小時19分) 體驗中古木條屋"], 
                 logistics: "自駕：Stratford-upon-Avon ➡️ Chester。", 
                 movie: "大文豪威廉·莎士比亞無數劇作靈感之地", 
                 supermarket: "Chester 市區有 Tesco Express / 旅館早餐", 
-                image: "https://images.unsplash.com/photo-1543872084-c7bd3822856f?q=80&w=800", // 契斯特中世紀Rows實照
+                image: "https://docs.google.com/drawings/d/e/2PACX-1vQWW4am1Soa8zSnFT8yKhnOk9wEVBl1F6m4Yir127Ae1On30Pzqzh22kumjuIQac7HWnFBKXcLqdNe8/pub?format=png&w=960&h=720", // 契斯特中世紀Rows實照
                 accommodation: "Hotel Indigo - Chester by IHG",
                 history: "雅芳河畔斯特拉特福（Stratford-upon-Avon）是一座擁有超過 800 年歷史的典型英式集鎮。這裡因為是世界最偉大的文學劇作家——威廉·莎士比亞（William Shakespeare）的故鄉而名聞遐邇。整個小鎮至今仍完好保存著 16 世紀的半木結構（Half-timbered）建築，其白牆與黑色木構架形成了強烈的視覺對比。雅芳河上成群悠游的天鵝與河畔大片盎然的草坪，為這座孕育莎翁無數劇作靈感的小鎮披上了唯美古典的英倫文學面紗。"
             },
             { 
                 date: "7/6 (一)", 
-                title: "彼得兔的故鄉：湖光山色", 
+                title: "Chester 到 Lake District", 
                 vocab: { word: "Tranquil", meaning: "寧靜的 (adj.)", level: "B2" }, 
-                highlights: ["契斯特 (Chester) 古城牆與都鐸式拱廊商店街 (Rows)", "自駕前往 Windermere 湖區 (約1小時51分)"], 
+                highlights: ["契斯特 (Chester) 旅遊與羅馬要塞防線探索", "漫步東門鐘塔 Eastgate Clock 與都鐸式鑲木商店街Rows", "自駕前往 Windermere 湖區 (1小時51分)"], 
                 logistics: "自駕：Chester ➡️ Windermere (湖區)。", 
                 movie: "羅馬軍事要塞與中世紀白牆黑木都鐸建築工法", 
                 supermarket: "Windermere 車站旁有 Booths 高級超市", 
-                image: "https://docs.google.com/drawings/d/e/2PACX-1vQMKxwCqKhQP9ObdpaAkMwNFDr_XW-jJnqO4LqOl6AFW-FNG7qMeEFH8Gb7AiTFkuONI6B5HL7a5A2q/pub?format=png&w=960&h=720",
+                image: "https://docs.google.com/drawings/d/e/2PACX-1vQ_9CdbbBl3VMEZpouyIGXF_oryFAMNP1yTbHne5GDF9fA8kImMuCe81Mc1hvTpmv5Aqd8piBK3JmqU/pub?format=png&w=960&h=720",
                 accommodation: "Windermere Park B&B inc free off-site health club",
-                history: "契斯特（Chester）創立於公元 79 年，最初是羅馬帝國著名的軍事要塞，名為「Deva Victrix」。這座古城擁有全英國保存最完整、最宏偉的羅馬城牆與中世紀城牆防禦遺址。契斯特最獨樹一幟的景致莫過於「Chester Rows」——這是一種起源於中世紀、雙層連續拱廊結構的黑白鑲木都鐸式（Tudor）店鋪建築。一樓為古典拱廊，二樓則是連貫的商店人行道，讓遊客彷彿一步跨入中世紀，是英國建築史上不容錯過的奇蹟之作。"
+                history: "契斯特（Chester）羅馬要塞城牆 Chester City Walls 始建於羅馬帝國時代（西元 70 至 80 年），在中世紀與諾曼征服時期得到擴建重建，總長 3.2 公里，是英國保存最完整的羅馬與中世紀時代城牆系統。城中的【切斯特座堂 Chester Cathedral】是一級古蹟，採哥德式建築，在羅馬帝國時期曾是重要防禦堡壘。地標【東門鐘塔 Eastgate Clock】建於 1897 年，是為慶祝維多利亞女王登基 60 週年而建，僅次於大笨鐘的熱門鐘塔景點。另外，【露天競技場 Chester Roman Amphitheatre】為不列顛現存最大的羅馬環形露天競技場遺跡，推測能容納高達八千名觀眾。其獨特的【都鐸式鑲木柔思商店街Rows】則是黑白相間、一樓拱廊二樓人行道的古典工法結晶。"
             },
             { 
                 date: "7/7 (二)", 
-                title: "湖區遊船與前進蘇格蘭", 
+                title: "湖區 Lake District 到愛丁堡 Edinburgh", 
                 vocab: { word: "Spectacular", meaning: "壯觀的 (adj.)", level: "B1" }, 
-                highlights: ["安排溫德米爾湖區遊船之旅 (Windermere Cruise)", "尋訪碧翠斯·波特 (Beatrix Potter) 的彼得兔足跡", "自駕前往愛丁堡 Edinburgh (約3小時14分)"], 
-                logistics: "自駕：Windermere ➡️ 蘇格蘭首府 Edinburgh 飯店。", 
+                highlights: ["體驗傳統蒸汽火車與黃線遊船之旅 (Bowness-on-Windermere ➔ Lakeside ➔ Haverthwaite)", "尋訪碧翠斯·波特彼得兔博物館之旅", "下午自駕直奔愛丁堡 Edinburgh (車程約3小時14分)"], 
+                logistics: "自駕：Windermere ➡️ 蘇格蘭首府 Edinburgh 飯店。\n遊船蒸汽火車組合：Bowness坐黃線遊船至Lakeside ➔ Lakeside坐復古蒸汽火車前往Haverthwaite ➔ 原路火車遊船折返 Bowness。", 
                 movie: "《比得兔》(Peter Rabbit) 經典動畫電影發源與誕生地", 
                 supermarket: "愛丁堡市區 Sainsbury's Local", 
-                image: "https://docs.google.com/drawings/d/e/2PACX-1vT9SuCdjxW4OjwEJdcNVEUI7i1rzaKvuzpDaIDecNYHHx9cz14_bpVb5-fnU8EMbNjGB7RcBWs-xHL_/pub?format=png&w=960&h=720",
+                image: "https://docs.google.com/drawings/d/e/2PACX-1vQMKxwCqKhQP9ObdpaAkMwNFDr_XW-jJnqO4LqOl6AFW-FNG7qMeEFH8Gb7AiTFkuONI6B5HL7a5A2q/pub?format=png&w=928&h=601",
                 accommodation: "Novotel Edinburgh Centre",
                 history: "溫德米爾（Windermere）是英格蘭最長、最知名的湖泊，坐落於被列入 UNESCO 世界文化遺產的湖區國家公園（Lake District National Park）。這片土地在 1 萬多年前由上一個冰河時期的冰川侵蝕與雕琢而成，形成了如今起伏山巒（Fells）、深邃湖泊以及如毯般翠綠的谷地。 19 世紀，這裡激發了英國「浪漫主義時期」詩人威廉·華茲華斯（William Wordsworth）的無數文學創作，更是風靡全球的《彼得兔》創作者碧翠斯·波特（Beatrix Potter）買下農莊並長期隱居致力於自然保育的家園。"
             },
@@ -498,13 +531,13 @@
                 date: "7/8 (三)", 
                 title: "愛丁堡城堡與皇家一哩路", 
                 vocab: { word: "Majestic", meaning: "雄偉的、莊嚴的 (adj.)", level: "C1" }, 
-                highlights: ["愛丁堡城堡 (愛丁堡古城與瑰寶、加冕命運之石)", "步行皇家一哩路 (歷代朝臣居所)", "大象咖啡館與王子街 (J.K. Rowling 創作哈利波特地)", "自駕前往 Newcastle住宿 (約2小時18分)"], 
+                highlights: ["愛丁堡城堡 (愛丁堡古城與加冕命運之石)", "步行皇家一哩路 (歷代朝臣居所)", "大象咖啡館與王子街 (J.K. Rowling 創作哈利波特地)", "自駕前往 Newcastle 住宿 (約2小時18分)"], 
                 logistics: "自駕：Edinburgh ➡️ Newcastle Upon Tyne 飯店。", 
                 movie: "蘇格蘭風情縮影與 J.K. 羅琳哈利波特靈感起源大象咖啡館", 
                 supermarket: "沿途大型 Tesco 超市", 
                 image: "https://docs.google.com/drawings/d/e/2PACX-1vSMx0CJYFr7lXKrUBwxTXXIsaI-926mocKs5IW2kgjOr__XB0vQ14kWowprXNIrjRnUBtGZW-zPIPdK/pub?format=png&w=960&h=720",
                 accommodation: "Novotel Newcastle Airport",
-                history: "愛丁堡（Edinburgh）是人類城市規劃與歷史交織的偉大傑作。其舊城（Old Town）保留了中世紀的混亂、神秘與直立式高聳石屋，而新城（New Town）則展現了 18 世紀喬治亞時期（Georgian）精準對稱的新古典主義美學。雄踞在死火山岩頂（Castle Rock）上的愛丁堡城堡，自 6 世紀起便是皇家防禦要塞，內部珍藏著蘇格蘭最古老的皇冠、權杖與加冕聖物「命運之石」（Stone of Destiny）。",
+                history: "愛丁堡（Edinburgh）是人類城市規劃與歷史交織的偉大傑作。其舊城（Old Town）保留了中世紀的混亂、神秘與直立式高聳石屋，而新城（New Town）則展現了 18 世紀喬治亞時期（Georgian）精準對稱的新古典主義美學。雄踞在死火山岩頂（Castle Rock）上的愛丁堡城堡，自 6 世紀起便是皇家防禦要塞，內部珍藏著蘇格蘭最古老的皇冠、皇杖、寶劍等現存繼位必須用到的蘇格蘭瑰寶，以及加冕時所坐的寶座『命運之石』。",
                 secondaryImages: [
                     { title: "愛丁堡皇家一哩路在《復仇者聯盟：無限之戰》電影場景對照", url: "https://docs.google.com/drawings/d/e/2PACX-1vQHrDf6uP6wjgvJWVQ0xL0lsarX23SIE5C9I0H4_m3ZRj6qV8fi0zXfMxKnjrZqkzKJVr_47Qq9WCsk/pub?format=png&w=960&h=720" }
                 ]
@@ -513,20 +546,24 @@
                 date: "7/9 (四)", 
                 title: "約克古城與斜角巷", 
                 vocab: { word: "Cobblestone", meaning: "鵝卵石 (n.)", level: "B2" }, 
-                highlights: ["紐卡斯爾最美街道 Grey Street 漫步", "約克大教堂 (中世紀主教教堂、彩繪玻璃)", "石頭街與肉舖街 (The Shambles)", "自駕前往 Nottingham (約2小時)"], 
+                highlights: ["紐卡斯爾最美街道 Grey Street 漫步 (古典建築遺產)", "約克大教堂 (中世紀主教教堂，內藏宏偉彩繪玻璃)", "石頭街與肉舖街 (The Shambles)", "自駕前往 Nottingham (約2小時)"], 
                 logistics: "自駕：Newcastle ➡️ York (2小時) ➡️ Nottingham (2小時) 飯店。", 
                 movie: "《哈利波特》重要電影場景「斜角巷」所在地與建築原型！", 
                 supermarket: "約克市區有 M&S 食品店", 
                 image: "https://docs.google.com/drawings/d/e/2PACX-1vS4RISReFI8NVr_3Lg4sshYThw65GOO8N3YVQMkmhM9NxN_aeoiff1qxAuLYcAmrjaferZ9s0FB_y2-/pub?format=png&w=960&h=720", 
                 accommodation: "St James Hotel; BW Premier Collection (Nottingham)",
-                history: "歷史古城約克（York）融合了羅馬帝國要塞、維京人佔領時期（Jorvik）與中世紀英格蘭的繁華史。矗立於城中心的約克大教堂（York Minster）是北歐最大的中世紀哥德式（Gothic）主教座堂之一，以其宏偉的諾曼式墩柱與收藏全英最大面積的中世紀彩繪玻璃窗（如「大東窗」）聞名。而「肉舖街」（The Shambles）則是全歐洲保存最完好的中世紀街道，狹窄的街道兩側矗立著屋頂幾乎要在空中相撞的木結構老房，這條百年歷史的鵝卵石街同時也是《哈利波特》電影中「斜角巷」極具代表性的建築原型。"
+                history: "歷史古城約克（York）融合了羅馬帝國要塞、維京人佔領時期（Jorvik）與中世紀英格蘭的繁華史。矗立於城中心的約克大教堂（York Minster）是北歐最大的中世紀哥德式（Gothic）主教座堂之一，以其宏偉 of 諾曼式墩柱與收藏全英最大面積的中世紀彩繪玻璃窗（如「大東窗」）聞名。而「肉舖街」（The Shambles）則是全歐洲保存最完好的中世紀街道，狹窄的街道兩側矗立著屋頂幾乎要在空中相撞的木結構老房，這條百年歷史的鵝卵石街同時也是《哈利波特》電影中「斜角巷」極具代表性的建築原型。",
+                secondaryImages: [
+                    { title: "約克大教堂與其神聖哥德式彩繪玻璃大景", url: "https://docs.google.com/drawings/d/e/2PACX-1vSpRLJBTLUu79yGOMb1E_3kk-ftvXlo2EBtyNsN2VEMnUHagtoPmIwpr8zfWxwSDPRYL3u04R7koDTN/pub?format=png&w=960&h=720" },
+                    { title: "紐卡斯爾最美古典街道 Grey Street 實景對照", url: "https://docs.google.com/drawings/d/e/2PACX-1vQTgFH54yyGFC7zmRrd8qZ7XgGA4sM7JIwCE8rlTWt5Ag3wjPvDEmh_kfZEWYBiSMEFXGDM5uGcmPrR/pub?format=png&w=960&h=720" }
+                ]
             },
             { 
                 date: "7/10 (五)", 
                 title: "文學城與 Outlet 狂歡", 
                 vocab: { word: "Bargain", meaning: "便宜貨、討價還價 (n./v.)", level: "B1" }, 
-                highlights: ["Nottingham 羅賓漢城市觀光", "比斯特折扣城 Bicester Village 大採購與血拼"], 
-                logistics: "自駕：Nottingham ➡️ Bicester Village (約2小時)。", 
+                highlights: ["Nottingham 羅賓漢傳奇城市觀光", "比斯特折扣城 Bicester Village 大採購與血拼"], 
+                logistics: "自駕：Nottingham ➡️ Bicester Village (約2小時) ➡️ 入住 Bicester 飯店。", 
                 movie: "《羅賓漢》傳說發源地；比斯特折扣城歐洲鄉村風精品小木屋群", 
                 supermarket: "Bicester Village 內有 Pret A Manger 輕食", 
                 image: "https://docs.google.com/drawings/d/e/2PACX-1vQaYTVLbsYZ_-Xoy172rxhw5jswArh5ivthwew7hzmebXoVY4khOpuRIOQmqL3OtRFtDmAn4sSSc3P7/pub?format=png&w=960&h=720", 
@@ -540,26 +577,27 @@
                 date: "7/11 (六)", 
                 title: "溫莎城堡與機場還車", 
                 vocab: { word: "Magnificent", meaning: "宏偉的 (adj.)", level: "B2" }, 
-                highlights: ["自駕前往古老溫莎小鎮", "溫莎城堡 (Windsor Castle) 參觀圓塔與城堡廣場", "16:00 希斯洛機場還車櫃檯順利還車", "入住希斯洛機場飯店，核對明日進入倫敦大眾交通與感應卡"], 
-                logistics: "自駕：Bicester ➡️ Windsor ➡️ Heathrow機場還車 ➡️ 機場飯店接駁。", 
+                highlights: ["開車前往古老溫莎小鎮 (車程約1小時)", "進入溫莎城堡，參觀高聳圓塔與壯麗的城堡廣場", "16:00 希斯洛機場還車櫃檯順利還車，結束自駕", "18:00 入住希斯洛機場飯店，核對明日大眾地鐵交通系統路線"], 
+                logistics: "自駕：Bicester ➡️ Windsor ➡️ Heathrow機場還車 ➡️ 抵達機場飯店。", 
                 movie: "《王冠》(The Crown) 皇家溫莎城堡主場景", 
                 supermarket: "機場航廈 M&S Simply Food 補給", 
                 image: "https://docs.google.com/drawings/d/e/2PACX-1vSHoZ3UUsiZG7vQpZ3XQnDzGak-f7puKhB6MwFtXL7aFfg60An_szPy8z-qdyajDUWOJuOSo-Q-J6J-/pub?format=png&w=960&h=720",
                 accommodation: "Lenoard London Heathrow Airport",
-                history: "溫莎城堡（Windsor Castle）由威廉一世（William the Conqueror）建於 11 世紀，是世界上連續有人居住且規模最大的城堡，近千年來一直是英國王室凝聚權力與家族情感的象徵。城堡內部分為高聳威嚴的圓塔防禦、裝潢極致華麗的國家套房，以及展現垂直哥德式（Perpendicular Gothic）建築巔峰的聖氣治教堂。這裡也是歷代 11 位英國君主的長眠之所。"
+                history: "溫莎城堡（Windsor Castle）由威廉一世（William the Conqueror）建於 11 世紀，是世界上連續有人居住且規模最大的城堡，近千年來一直是英國王室凝聚權力與家族情感的象徵。城堡內部分為高聳威嚴的圓塔防禦、裝潢極致華麗的國家套房，以及展現垂直哥德式（Perpendicular Gothic）建築巔峰的聖喬治教堂。這裡也是歷代 11 位英國君主的長眠之所。"
             },
             { 
                 date: "7/12 (日)", 
-                title: "進倫敦！倫敦塔橋與空中花園夜景", 
+                title: "進城！倫敦塔與泰晤士河遊船", 
                 vocab: { word: "Iconic", meaning: "具代表性的、偶像級的 (adj.)", level: "B2" }, 
-                highlights: ["10:00 機場飯店退房，搭 Elizabeth Line 直達 Liverpool Street 站", "飯店 ibis 寄放行李", "搭 District Line 往西至 Tower Hill 站參觀倫敦塔", "18:00 預約登頂金融城 Sky Garden 欣賞倫敦璀璨夜景"], 
-                logistics: "【紫線 Elizabeth Line】Heathrow ➡️ Liverpool Street (無階梯好推行李，一車直達)。\n【綠線 District】Aldgate East ➡️ Tower Hill (1站)。之後步行至 Sky Garden。", 
-                movie: "《蜘蛛人：離家日》倫敦塔橋無人機終極戰場！", 
-                supermarket: "飯店旁有 Tesco Express，塔橋與 Sky Garden 附近有 Pret", 
-                image: "https://docs.google.com/drawings/d/e/2PACX-1vTQGSDC7Zm1P27a4sptT4FnRyMTcQSaiUfoKuKJ9r638iVywfPJ2mMUStejGY_Y1r-caAs5Mk8TDgvB/pub?format=png&w=960&h=720",
+                highlights: ["10:00 辦理退房，搭 Elizabeth Line 直達 Liverpool Street 飯店寄行李", "10:30~11:00 預約進入歷史要塞：倫敦塔 (Tower of London)", "下午散步遊覽橫跨壯觀的倫敦塔橋 (Tower Bridge)", "15:45 準時於碼頭搭乘泰晤士河遊船 (Merlin River Cruise)", "18:00 預約登艙，搭乘倫敦眼摩天輪 (London Eye) 俯瞰泰晤士河畔夕陽大景"], 
+                logistics: "【紫線 Elizabeth Line】Heathrow ➡️ Liverpool Street (直達無階梯)。\n【綠線 District】Aldgate East ➡️ Tower Hill (1站) 參觀倫敦塔與倫敦塔橋。\n【黃線 Circle】Tower Hill ➡️ Westminster，步行過橋前往 County Hall 碼頭及倫敦眼。", 
+                movie: "《蜘蛛人：離家日》倫敦塔橋無人機終極對決戰與無人機對決場景", 
+                supermarket: "飯店旁有 Tesco Express，塔橋與 County Hall 附近有多間 Pret A Manger", 
+                image: "https://docs.google.com/drawings/d/e/2PACX-1vSKRZM2B42WJgC3bUnm_hnl-dBB7f8-hNLl1j9CRjVh7j0WevQYZR7i5vj-TqauG1vKGphTuDLaoRQ8/pub?format=png&w=960&h=720", // 倫敦塔主圖
                 accommodation: "ibis London City – Shoreditch (連續入住八晚)",
-                history: "倫敦塔（Tower of London）建於 1066 年，由威廉一世建造。在漫長的歷史中，它曾是堡壘、王宮、防禦工事和存放珠寶的安全庫。相鄰的倫敦塔橋（Tower Bridge）則是維多利亞時代（Victorian Era）最傑出的工程與美學結晶，這座建於 1894 年的吊橋採用了鋼骨架構外包古典花崗岩石塔的雙塔懸索設計，中央橋面可向上開合以供巨輪通過。傍晚我們將前往倫敦金融城的「對講機大樓」頂樓——Sky Garden 空中花園，從 150 公尺的高空，以 360 度俯瞰這座新舊交織、燈火輝煌的千年歷史古都。",
+                history: "倫敦塔（Tower of London）建於 1066 年，由威廉一世建造。在漫長的歷史中，它曾是堡壘、王宮、防禦工事 and 存放珠寶的安全庫。倫敦塔橋則是維多利亞時代的工程傑作，鋼骨結構與可向上開合的懸索結構，成為不列顛工業鼎盛時期的終極象徵。今日我們更結合了泰晤士河遊船與在傍晚登頂全歐洲最大的「倫敦眼摩天輪」（London Eye），在 135 公尺高空中享受 360 度泰晤士河與西敏寺大笨鐘日落美景！",
                 secondaryImages: [
+                    { title: "泰晤士河遊船與倫敦眼 (London Eye) 門票對照", url: "https://docs.google.com/drawings/d/e/2PACX-1vTYDUqR_16iq9dGQ8-PYVHKCSgaLgFZhGJYGCDg7363kK982Qpdy7TFvi4pM0JwG-i7aAwE5lvKSRri/pub?format=png&w=960&h=720" },
                     { title: "《蜘蛛人：離家日》倫敦塔橋終極戰電影劇照對照", url: "https://docs.google.com/drawings/d/e/2PACX-1vQmWqyuXYMZb7IXKgrEdZpJTx4X45yy_5j31xhRb7aACc7w8ye6ECezgmG1IHzXuMXOkJcM5HrC74tC/pub?format=png&w=960&h=720" }
                 ]
             },
@@ -570,8 +608,8 @@
                 highlights: ["8:10 從飯店搭 District Line 綠線直達 Victoria 站", "09:00 Victoria 客運總站 Gates 15-20 報到集合，搭專車前往影城", "哈利波特影城深度導覽 (真實原版大禮堂、九又四分之三月台、禁忌森林)", "傍晚柯芬園逛街與晚餐"], 
                 logistics: "【綠線 District】Aldgate East ➡️ Victoria。出地鐵站步行 7-10 分鐘前往長途客運總站。\n回程：搭 Circle Line 黃線至 Embankment，步行至柯芬園。", 
                 movie: "《哈利波特》全系列電影原汁原味幕後拍攝場景與大禮堂", 
-                supermarket: "Victoria 車站內有多家咖啡、M&S 與簡餐", 
-                image: "https://images.unsplash.com/photo-1547756536-cde3673fa2e5?q=80&w=800", // 霍格華茲大廳/城堡意象
+                supermarket: "Victoria 車站內有多家咖啡與簡餐", 
+                image: "https://docs.google.com/drawings/d/e/2PACX-1vTIdwWxOf9qdEFcdFl9No4IljXK44oBbgi80rXz2Xu5MkUd6cgv_nFTunlMP9HHikC_hzIqR_rIDdHg/pub?format=png&w=960&h=720", 
                 accommodation: "ibis London City – Shoreditch",
                 history: "位於利維斯登（Leavesden）的華納兄弟哈利波特工作室（Warner Bros. Studio Tour London），是這部跨越十餘年、風靡全球的魔幻巨作誕生與拍攝的核心基地。這裡保留了電影原始的霍格華茲大禮堂（Great Hall）實木長桌、鄧不利多校長辦公室的精緻儀器，以及神秘莫測的禁忌森林與傾斜奇幻的斜角巷街景。"
             },
@@ -585,17 +623,17 @@
                 supermarket: "劍橋市區有各式咖啡與中中英式快餐", 
                 image: "https://docs.google.com/drawings/d/e/2PACX-1vTHB1zA9dVq4wYu9XdEVLD7NjBAtXioEMmlUL_372XrPiUCHQ9_JiZmS4HQ5T0e1fknTv4FFUkoJ64W/pub?format=png&w=960&h=720", 
                 accommodation: "ibis London City – Shoreditch",
-                history: "格林威治皇家天文臺（Royal Observatory Greenwich）由查理二世建於 1675 年，是本初子午線（0° 經線）的所在地。而劍橋大學（University of Cambridge）創立於 1209 年，是世界上最古老的大學之一。在這裡，我們將乘著平底木船（Punts）漂游於悠悠康河（River Cam）之上，穿過傳奇的數學橋與嘆息橋，近距離端詳徐志摩筆下「金柳與波光」的唯美景緻。"
+                history: "格林威治皇家天文臺（Royal Observatory Greenwich）由查理二世建於 1675 年，是本初子午線（0° 經線）的所在地。而劍橋大學（University of Cambridge）創立於 1209 年，是世界上最古老的大學之一。在這裡，我們將乘著平底木船（Punts）漂游於悠悠康河（River Cam）之上，穿過傳奇的數學橋與嘆息橋，近距離端傷徐志摩筆下「金柳與波光」的唯美景緻。"
             },
             { 
                 date: "7/15 (三)", 
                 title: "大英博物館與歌劇魅影", 
                 vocab: { word: "Artifact", meaning: "歷史文物 (n.)", level: "C1" }, 
-                highlights: ["搭 Central Line 抵達 Holborn 站參觀大英博物館", "羅塞塔石碑、古埃及木乃伊與帕德嫩浮雕探索", "下午 14:30 國王陛下劇院欣賞韋伯不朽音樂劇《歌劇魅影》", "傍晚至倫敦中國城享用中式晚餐與散步"], 
-                logistics: "【紅線 Central】Liverpool Street ➡️ Holborn (大英博物館)。\n【深藍線 Piccadilly】Holborn ➡️ Piccadilly Circus ➡️ 步行5分鐘至劇院。", 
+                highlights: ["大英博物館精華明星文物快閃探秘", "大英博物館橫跨人類兩百萬年歷史遺產", "下午 14:30 國王陛下劇院欣賞韋伯不朽音樂劇《歌劇魅影》", "傍晚至倫敦中國城享用中式晚餐與逛街"], 
+                logistics: "【紅線 Central】Liverpool Street ➡️ Holborn 站。因預約大英10:50與歌劇14:30時段極緊湊，請格項執行以下黃金避擠路線動線：\n➡️ 10:45：抵達大英博物館正門排隊安檢。\n➡️ 10:55 - 11:55：快閃一樓明星展品（羅塞塔石碑 ➔ 拉美西斯二世 ➔ 帕德嫩神廟 ➔ 摩艾石像 ➔ 雙頭蛇）。\n➡️ 12:00：從小正門離開。\n➡️ 12:15 - 13:45：搭 Piccadilly Line 直奔劇院所在的 Piccadilly Circus / Leicester Square 區域用餐 (省去後段趕路壓力)。\n➡️ 14:00：抵達 His Majesty's Theatre。\n➡️ 14:30：享受不朽震撼交響演出！", 
                 movie: "《博物館驚魂夜 3》大英博物館驚魂現場與音樂劇歷史現場", 
-                supermarket: "午餐建議在 Soho 區 M&S 或 Pret 買三明治快速解決", 
-                image: "https://images.unsplash.com/photo-1568224044197-f8722e7b11f7?q=80&w=800", // 大英博物館大廳
+                supermarket: "地鐵出口與劇院周邊速戰速決食補給：\n• Tesco Express (Coventry St): 位於兩站地鐵間，5分鐘極速買 Meal Deal 三明治餐組！\n• Wasabi Sushi & Bento (Piccadilly Circus): 現選日式熱便當、拉麵盒，結帳即走。\n• Pret A Manger (Leicester Square): 熱捲餅與暖胃有機熱湯，排隊極快。", 
+                image: "https://docs.google.com/drawings/d/e/2PACX-1vTwKUUZ9r9vqZn94Fe1p0dY728I-VSSMTgHKMuROrWL_eHAKLWEctwfyoI_KjpR8CgWzfrGxqipyQRm/pub?format=png&w=960&h=720", 
                 accommodation: "ibis London City – Shoreditch",
                 history: "大英博物館（British Museum）成立於 1753 年，是世界上第一座國家公共博物館。它擁有橫跨人類兩百萬年歷史、超過 800 萬件的無價館藏。下午前往的國王陛下劇院（His Majesty's Theatre），則是一座建於維多利亞晚期、帶有宏偉法國文藝復興風格的西區古典劇院，自 1986 年起，便是《歌劇魅影》的永久演出地。"
             },
@@ -618,64 +656,73 @@
             },
             { 
                 date: "7/17 (五)", 
-                title: "自然史博物館與肯頓市集", 
-                vocab: { word: "Alternative", meaning: "非主流的、另類的 (adj.)", level: "B2" }, 
-                highlights: ["搭 District Line 前往南肯辛頓博物館群", "自然史博物館驚艷藍鯨大廳 Hope 與恐龍館探索", "步行相鄰的 V&A 藝術博物館欣賞珠寶、服飾", "搭地鐵北上 Camden Town 站，漫步肯頓市集 (Camden Market)"], 
-                logistics: "【綠線 District】Aldgate East ➡️ South Kensington。\n【深藍轉黑線】South Kensington ➡️ Leicester Sq (轉) ➡️ Camden Town。\n【黑轉紅線】Camden Town ➡️ Bank (轉) ➡️ Liverpool Street。", 
-                movie: "《柏靈頓熊：熊愛趴趴走》在自然史博物館的驚險逃亡地！", 
-                supermarket: "肯頓市集有琳瑯滿目的各國特色街頭美食小吃，適合直接解決午晚餐", 
-                image: "https://docs.google.com/drawings/d/e/2PACX-1vTqBMVeHofvBugFdpd08RibmcXkZ4A_p9J5vIG1T_l1NHEx2wJzbq2huNFGSreHNs9FHeDZtAWDQquR/pub?format=png&w=960&h=720",
+                title: "倫敦購物狂與英式下午茶", 
+                vocab: { word: "Elegant", meaning: "優雅的 (adj.)", level: "B1" }, 
+                highlights: ["週五購物黃金日！避開週日限時 6 小時限制，全天狂歡！", "柯芬園 (Covent Garden) 觀賞街頭音樂家、特技表演與市集散步", "Oxford Circus 站出站，直奔 Selfridges 百貨地下食品館採購 F&M 茶葉", "漫步圓弧攝政街精品大道，下午預約經典英式三層下午茶"], 
+                logistics: "【綠線 District】Aldgate East ➡️ Embankment ➡️ 步行至柯芬園。\n【深藍轉棕線】Covent Garden ➡️ Piccadilly Circus ➡️ Oxford Circus。\n【紅線 Central】Oxford Circus ➡️ Liverpool Street 返回飯店。", 
+                movie: "《愛是您·愛裝忙》(Love Actually) 倫敦攝政街與 Selfridges 精品百貨場景", 
+                supermarket: "Selfridges Foodhall 買英式伴手禮與點心", 
+                image: "https://docs.google.com/drawings/d/e/2PACX-1vRjUcmgkX3cmZOHsZgI3TohcjvSonJyAU_h3KjhGCCNH9bc9YHawSWUI3tCdgIQgCxmO7iknyZWT9sI/pub?format=png&w=960&h=720",
                 accommodation: "ibis London City – Shoreditch",
-                history: "自然史博物館（Natural History Museum）建於 1881 年，是一座極致華麗的羅馬式建築。其天花板下震撼地懸吊著長達 25 公尺的巨大藍鯨骨骸標本「Hope」。而在倫敦北區的肯頓市集（Camden Market），則是 1970 年代英國「龐克搖滾」與街頭藝術次文化的發源地。",
-                secondaryImages: [
-                    { title: "《柏靈頓熊》自然史博物館冒險逃亡電影對照", url: "https://docs.google.com/drawings/d/e/2PACX-1vRvnRlRzxjN1kJksf0XAsj65kN7gDXz-6n8ZaP-rg4zmjoxlZcxyKtrmvcgr0Yx5nRXgiQl8f6vPYy_/pub?format=png&w=960&h=720" }
-                ]
+                history: "週五對調至此天，是因為英國星期日大型百貨僅營業 6 小時 (12:00-18:00) 的限制！週五各大商場開至晚上 22:00，讓您可以從容買齊Fortnum & Mason茶包。柯芬園曾是 17 世紀倫敦最大的大型蔬果批發市場，如今在原有的新古典主義玻璃棚頂架構下，成功轉型為充滿文化創意的商業廣場。"
             },
             { 
                 date: "7/18 (六)", 
-                title: "波羅市場與《悲慘世界》", 
+                title: "波羅市場、悲慘世界與空中夜景", 
                 vocab: { word: "Masterpiece", meaning: "傑作 (n.)", level: "B2" }, 
-                highlights: ["搭 District Line 至 Monument 站，步行過倫敦大橋至波羅市場享用早午餐", "跨越千禧橋 (Millennium Bridge)，飽覽聖保羅大教堂圓頂", "下午 14:30 桑德海姆劇院觀看西區神話《悲慘世界》音樂劇", "劇終散場後悠閒漫步蘇活區 (Soho) 或中國城與晚餐"], 
-                logistics: "【綠線 District】Aldgate East ➡️ Monument。步行跨越泰晤士河。\n去劇院：Piccadilly Line ➡️ Piccadilly Circus。 7/12 已去過 Sky Garden，今晚可輕鬆享用音樂劇後的 Soho 與中國城之夜！", 
+                highlights: ["搭 District Line 至 Monument 站，步行過倫敦大橋至波羅市場享用早午餐", "跨越千禧橋 (Millennium Bridge)，飽覽河對岸聖保羅大教堂圓頂", "下午 14:30 桑德海姆劇院觀看西區神話《悲慘世界》音樂劇", "19:00 預約憑票證登頂金融城 Sky Garden，欣賞全景倫敦高空夜景"], 
+                logistics: "【綠線 District】Aldgate East ➡️ Monument。步行過倫敦橋。\n去劇院：【黑線 Northern】London Bridge ➡️ Leicester Square。步行 5 分鐘抵達劇院。\n去夜景：【紅線 Central】Piccadilly ➡️ Bank ➡️ 步行至 Walkie Talkie 摩天大樓登上空中花園。", 
                 movie: "《哈利波特：混血王子的背叛》中被食死人震碎摧毀的千禧橋景致！", 
                 supermarket: "波羅市場 (Borough Market) 為倫敦百年美食核心，有超多生鮮與熟食攤位", 
-                image: "https://images.unsplash.com/photo-1513635269975-59663e0ca1ad?q=80&w=800", // 千禧橋與聖保羅大教堂
+                image: "https://docs.google.com/drawings/d/e/2PACX-1vQ-8n0iz9uJ_X2nDHCybV5G7Ufshy5UYbjxymBX_NzQ1I3bjUPz2ufxCFRyYKkucPZ2RTacZ9HIxNNI/pub?format=png&w=960&h=720", // 波羅市場實照
                 accommodation: "ibis London City – Shoreditch",
-                history: "波羅市場（Borough Market）的歷史可以追溯至 11 世紀以前，是倫敦最古老的食品市場。午後跨越千禧橋——這是一座建於 2000 年、橫跨泰晤士河的鋼結構人行懸索橋。隨後我們將在桑德海姆劇院欣賞經典音樂劇《悲慘世界》。這部改編自雨果鉅著的不朽作品自 1985 年起便在倫敦不間斷地上演，磅礡大氣的音樂奠定了它「西區最長青神話」的地位。",
+                history: "波羅市場（Borough Market）的歷史可以追溯至 11 世紀以前，是倫敦最古老的食品市場。下午我們將在桑德海姆劇院欣賞經典音樂劇《悲慘世界》。這部改編自雨果鉅著的不朽作品自 1985 年起便在倫敦不間斷地上演。傍晚 19:00 更預約了金融城 Sky Garden 的高空景觀，為今天劃上最璀璨的句點。",
                 secondaryImages: [
                     { title: "《哈利波特：混血王子的背叛》千禧橋食死人摧毀場面", url: "https://docs.google.com/drawings/d/e/2PACX-1vSBtoHFU9CpYGMnBjvTSWkElaxcgFz_Q_ZKfMCf5SvD9-vV2coBXO-UqlMSWxcbVV5HwB3SpoeIUoPt/pub?format=png&w=960&h=720" }
                 ]
             },
             { 
                 date: "7/19 (日)", 
-                title: "倫敦購物狂與英式下午茶", 
-                vocab: { word: "Elegant", meaning: "優雅的 (adj.)", level: "B1" }, 
-                highlights: ["柯芬園 (Covent Garden) 觀賞街頭音樂家、特技表演與市集散步", "Oxford Circus 站出站，直奔 Selfridges 百貨地下食品館採購 F&M 茶葉", "漫步圓弧攝政街精品大道，下午預約經典英式三層下午茶"], 
-                logistics: "【綠線 District】Aldgate East ➡️ Embankment ➡️ 步行至柯芬園。\n【深藍轉棕線】Covent Garden ➡️ Piccadilly Circus ➡️ Oxford Circus。\n【紅線 Central】Oxford Circus ➡️ Liverpool Street 返回飯店。", 
-                movie: "《愛是您·愛是我》(Love Actually) 倫敦攝政街與 Selfridges 精品百貨場景", 
-                supermarket: "Selfridges Foodhall 買英式伴手禮與點心", 
-                image: "https://docs.google.com/drawings/d/e/2PACX-1vS_7vFxCYNZ9vOmlXhyigdOLD3wzj7MG0p4OlO4OxY8vpL6LebbgDvzLwlcskRhag2xH5j8svKp9E04/pub?format=png&w=960&h=720",
+                title: "南肯辛頓雙博物館藝術盛宴", 
+                vocab: { word: "Prehistoric", meaning: "史前的 (adj.)", level: "B1" }, 
+                highlights: [
+                    "無拘無束的週日藝術之旅！避開繁忙週五，深度漫遊博物館！",
+                    "09:30 搭 District Line (綠線) 直達 South Kensington 站，經行人地下通道入館", 
+                    "10:00 進入自然史博物館 (深度參觀 Hintze 藍鯨大廳、超巨型恐龍骨骸與哺乳動物廳)", 
+                    "13:00 於南肯辛頓優雅街區或 V&A 藝術博物館的中庭陽光咖啡廳享用午餐", 
+                    "14:00 參觀 V&A 藝術與設計博物館 (深度欣賞文藝復興石雕群、世界頂級珠寶、歐洲宮廷禮服特展)"
+                ], 
+                logistics: "【綠線 District】Aldgate East ➡️ South Kensington。免轉車極度方便！\n回程：直接由 South Kensington 搭綠線直達 Aldgate East。", 
+                movie: "《柏靈頓熊：熊愛趴趴走》在自然史博物館的驚險逃亡地！", 
+                supermarket: "南肯辛頓站旁有多間 Pret A Manger 及 M&S Simply Food 生鮮超市", 
+                image: "https://docs.google.com/drawings/d/e/2PACX-1vTqBMVeHofvBugFdpd08RibmcXkZ4A_p9J5vIG1T_l1NHEx2wJzbq2huNFGSreHNs9FHeDZtAWDQquR/pub?format=png&w=960&h=720",
                 accommodation: "ibis London City – Shoreditch",
-                history: "柯芬園（Covent Garden）曾是 17 世紀倫敦最大的大型蔬果批發市場，如今在原有的新古典主義玻璃棚頂架構下，成功轉型為充滿文化創意的商業廣場。午後前往的塞爾福里奇百貨（Selfridges）由美國零售巨擘 Harry Selfridge 創立於 1909 年，徹底扭轉了傳統百貨零售概念。",
+                history: "今日特別安排整天留給南肯辛頓的文化心臟！自然史博物館（Natural History Museum）建於 1881 年，是一座極致華麗的羅馬式建築。其天花板下震撼地懸吊著長達 25 公尺的巨大藍鯨骨骸標本「Hope」。 Hope。相鄰的維多利亞與亞伯特博物館 (V&A) 則是世界最頂尖的裝飾藝術與設計殿堂，館藏驚人，非常值得您與孩子們慢下腳步、浸淫在千年的美學精髓中。",
                 secondaryImages: [
-                    { title: "倫敦攝政街 (Regent Street) 雙層巴士繁華大景", url: "https://docs.google.com/drawings/d/e/2PACX-1vRjUcmgkX3cmZOHsZgI3TohcjvSonJyAU_h3KjhGCCNH9bc9YHawSWUI3tCdgIQgCxmO7iknyZWT9sI/pub?format=png&w=960&h=720" }
+                    { title: "《柏靈頓熊》自然史博物館冒險逃亡電影對照", url: "https://docs.google.com/drawings/d/e/2PACX-1vRvnRlRzxjN1kJksf0XAsj65kN7gDXz-6n8ZaP-rg4zmjoxlZcxyKtrmvcgr0Yx5nRXgiQl8f6vPYy_/pub?format=png&w=960&h=720" }
                 ]
             },
             { 
                 date: "7/20 (一)", 
-                title: "紅磚巷與滿載歸國", 
-                vocab: { word: "Departure", meaning: "出發、離開 (n.)", level: "B1" }, 
-                highlights: ["飯店辦理退房，Liverpool Street 車站寄放行李", "步行 Spitalfields 市集與紅磚巷 (Brick Lane)，感受塗鴉藝術與多元文化熔爐", "12:00 在 Poppy's Fish & Chips 享用金黃酥脆傳統炸魚薯條午餐", "14:30 提行李搭全新 Elizabeth Line 紫線直達機場 Terminal 3 (無障礙、不延誤)"], 
-                logistics: "【紫線 Elizabeth Line】Liverpool Street 一車直達 Heathrow T3 (約45分)，避開普通地鐵延誤！\n機位：座位 31E, 31D, 31G (華航 CI 82 21:10 起飛)。", 
-                movie: "倫敦移民歷史與前衛多元次文化紅磚巷大背景", 
-                supermarket: "機場免稅店進行伴手禮與免稅香水最後衝刺", 
+                title: "Shoreditch 尋寶與滿載歸國", 
+                vocab: { word: "Graffiti", meaning: "街頭塗鴉 (n.)", level: "B1" }, 
+                highlights: [
+                    "10:00 辦理退房，Liverpool Street 車站寄放行李，開始東區尋寶散步", 
+                    "第一站：走入 Spitalfields 市集與紅磚巷 (Brick Lane)，感受東倫敦塗鴉前衛張力", 
+                    "第二站：轉進 Rivington Street 🕵️‍♂️ 走入 Cargo Club 中庭！尋找 Banksy (班克斯) 傳奇塗鴉大師真跡《Police & Poodle》與《Guard Dog》！", 
+                    "12:00 在 Spitalfields 的 Poppy's Fish & Chips 享用金黃酥脆傳統炸魚薯條午餐", 
+                    "14:30 提行李搭全新 Elizabeth Line 紫線直達機場 Terminal 3 (舒適無障礙)"
+                ], 
+                logistics: "【步行尋寶路線】Liverpool Street ➡️ Spitalfields Market ➡️ Brick Lane ➡️ 往西北切入 Rivington Street (尋找 Banksy 塗鴉) ➡️ 返回 Poppy's  午餐 ➡️ 步行至車站搭紫線直達機場。\n華航 CI 82 (21:10) 登機回台。", 
+                movie: "世界街頭塗鴉神話 Banksy 的真跡現場，帶孩子們親眼見證藝術的叛逆力量！", 
+                supermarket: "東倫敦特色咖啡與貝果店 / 機場免稅店", 
                 image: "https://images.unsplash.com/photo-1529655683826-aba9b3e77383?q=80&w=800", // 倫敦紅色雙層巴士與大笨鐘
                 accommodation: "機上 (On Board)",
-                history: "紅磚巷（Brick Lane）與相鄰的斯皮塔佛德市集，是倫敦最具張力與生命力的多元文化歷史縮影。 17 世紀起，這裡先後成為受宗教迫害的法國胡格諾教徒、愛爾蘭紡織工、 19 世紀逃避戰亂的東歐猶太人，以及當代孟加拉移民的家園。多重移民浪潮在此層層交織，刻劃在紅磚瓦牆與藝術塗鴉之中。"
+                history: "今日我們在倫敦最後的半天留給充滿生命力的東倫敦塗鴉藝術。里賓特街 (Rivington Street) 的 Cargo Club 中庭，保留了世界最神祕也最偉大的街頭藝術家 Banksy（班克斯）的標誌性真跡。在厚玻璃保護罩下，《Police & Poodle》以及帶有尖刺項圈的《Guard Dog》幽默諷刺了監視體制，是極佳的現代藝術教案。最後搭上伊莉莎白線前往希斯洛機場，平安回台！"
             }
         ];
 
-        // 行李備忘與常備清單數據
+        // 行記備忘與常備清單數據
         const checklistData = {
             "必備資料與重要證件 (Essentials)": [
                 { text: "護照 (有效期限超過六個月)", checked: false },
@@ -711,7 +758,7 @@
                 { text: "暈車藥、暈機藥 (自駕山路與搭大巴士備用)", checked: false },
                 { text: "止痛藥、退燒藥、感冒成藥", checked: false },
                 { text: "萬金油 / 綠油精、護唇膏", checked: false },
-                { text: "小急救包：紗布、棉花棒、紅藥水、OK蹦", checked: false }
+                { text: "小急急包：紗布、棉花棒、紅藥水、OK蹦", checked: false }
             ]
         };
 
@@ -830,6 +877,20 @@
                 transitionAlert.classList.add('hidden');
             }
 
+            // 🎯 當日綁定特務挑戰渲染 (同步日程與任務打卡)
+            const currentMission = allMissions.find(m => m.dayIndex === selectedDay);
+            const checkboxEl = document.getElementById('day-mission-checkbox');
+            
+            if (currentMission) {
+                document.getElementById('day-mission-title').innerText = currentMission.title;
+                document.getElementById('day-mission-desc').innerText = currentMission.desc;
+                document.getElementById('day-mission-pts').innerText = `+${currentMission.points} pts`;
+                checkboxEl.checked = completedMissions[currentMission.id] || false;
+                checkboxEl.parentElement.parentElement.classList.remove('hidden');
+            } else {
+                checkboxEl.parentElement.parentElement.classList.add('hidden');
+            }
+
             // 歷史人文特色 Insights
             document.getElementById('day-history-text').innerText = data.history || "放鬆心情，探索這個美麗區域的街頭與人文景緻！這段行程將帶領孩子探索大英自然、科學與戲劇文化遺產。";
 
@@ -883,6 +944,16 @@
             document.getElementById('day-map-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.title + ' UK')}`;
         }
 
+        // 當日日程特務點擊同步到主任務清單與本地儲存
+        function toggleDayMissionState(checked) {
+            const currentMission = allMissions.find(m => m.dayIndex === selectedDay);
+            if (currentMission) {
+                completedMissions[currentMission.id] = checked;
+                localStorage.setItem('british_missions', JSON.stringify(completedMissions)); // 保留於本地
+                renderMissions(); // 重新渲染整個任務 Tab 來累加並更新積分
+            }
+        }
+
         // 副圖加載失敗時的處理
         function handleSecondaryError(img, title) {
             img.style.display = 'none';
@@ -934,14 +1005,14 @@
             `).join('');
         }
 
-        // 特務挑戰渲染
+        // 兄妹特務挑戰渲染 (同步日程與任務)
         function renderMissions() {
             const container = document.getElementById('mission-container');
             container.innerHTML = '';
             
             let totalPts = 0;
 
-            missionData.forEach(m => {
+            allMissions.forEach(m => {
                 const isCompleted = completedMissions[m.id];
                 if (isCompleted) totalPts += m.points;
 
@@ -951,6 +1022,12 @@
                     completedMissions[m.id] = !completedMissions[m.id];
                     localStorage.setItem('british_missions', JSON.stringify(completedMissions)); // 本地留存
                     renderMissions();
+                    
+                    // 如果目前選定的那一天正好是這個任務，同步打勾狀態
+                    const currentMission = allMissions.find(x => x.dayIndex === selectedDay);
+                    if (currentMission && currentMission.id === m.id) {
+                        document.getElementById('day-mission-checkbox').checked = completedMissions[m.id];
+                    }
                 };
 
                 card.innerHTML = `
@@ -966,7 +1043,7 @@
             });
 
             const pointsEl = document.getElementById('total-points');
-            pointsEl.innerHTML = `${totalPts} <span class="text-lg font-medium">pts</span>`;
+            pointsEl.innerHTML = `${totalPts} <span class="text-base font-medium">pts</span>`;
             pointsEl.classList.add('scale-110', 'text-yellow-300');
             setTimeout(() => pointsEl.classList.remove('scale-110', 'text-yellow-300'), 300);
         }
